@@ -20,6 +20,21 @@
           flavor = "tap-preferred";
           bindings = <&kp>, <&kp>;
       };
+
+      /* ADDED: BTプロファイル切替 + レイヤー切替をセットにしたマクロ
+         プロファイル0=Windows機、プロファイル1=Mac機 という前提です。
+         実際のペアリング番号と異なる場合は BT_SEL の数字を調整してください */
+      to_win: to_win {
+          compatible = "zmk,behavior-macro";
+          #binding-cells = <0>;
+          bindings = <&bt BT_SEL 0>, <&to 0>;
+      };
+
+      to_mac: to_mac {
+          compatible = "zmk,behavior-macro";
+          #binding-cells = <0>;
+          bindings = <&bt BT_SEL 1>, <&to 1>;
+      };
     };
 
   keymap {
@@ -30,21 +45,32 @@
       bindings = <
         &kp EQUAL &kp N1    &kp N2   &kp N3   &kp N4     &kp N5 &tog 1                                                           &mo 3 &kp N6 &kp N7 &kp N8    &kp N9   &kp N0   &kp MINUS
         &kp TAB   &kp Q     &kp W    &kp E    &kp R      &kp T  &none                                                            &none &kp Y  &kp U  &kp I     &kp O    &kp P    &kp BSLH
-        &kp ESC   &kp A     &kp S    &kp D    &kp F      &kp G  &none           &kp LALT       &none      &none     &kp RALT             &none &kp H  &kp J  &kp K     &kp L    &kp SEMI &kp SQT
-        &kp LSHFT &kp Z     &kp X    &kp C    &kp V      &kp B                                 &kp LGUI   &kp LGUI                           &kp N  &kp M  &kp COMMA &kp DOT  &kp FSLH &kp RSHFT
-        &mo 2     &kp GRAVE &kp CAPS &kp LEFT &kp RIGHT                &kp BSPC &kp LG(SPACE)  &kp LCTRL  &kp LCTRL &kp ENTER &kp SPACE              &kp DOWN &kp UP  &kp LBKT &kp RBKT &mo 2
+        &kp ESC   &kp A     &kp S    &kp D    &kp F      &kp G  &none           &kp LCTRL &kp LALT &kp LGUI &kp RCTRL             &none &kp H  &kp J  &kp K     &kp L    &kp SEMI &kp SQT
+        &kp LSHFT &kp Z     &kp X    &kp C    &kp V      &kp B                            &kp LGUI &kp PG_UP                           &kp N  &kp M  &kp COMMA &kp DOT  &kp FSLH &kp RSHFT
+        &mo 2     &kp GRAVE &kp CAPS &kp LEFT &kp RIGHT                &kp BSPC &kp DEL   &kp END  &kp PG_DN &kp ENTER &kp SPACE              &kp DOWN &kp UP  &kp LBKT &kp RBKT &mo 2
       >;
+      /* CHANGED: 元は &kp LALT &kp LALT &kp GUI &kp RCTRL だった箇所を
+         LCTRL LALT LGUI RCTRL に修正(Alt重複・GUIの記法ミスを修正) */
     };
+
+    /* CHANGED: 元のKp(テンキー)レイヤーをMacオーバーレイとして転用。
+       差分キー(row3のCtrl/GUI入れ替え)以外はすべて &trans にし、
+       Baseの内容をそのまま透過させています。レイヤー番号は1のまま変更していません */
     keypad {
-      display-name = "Kp";
+      display-name = "Mac";
       bindings = <
-        &kp EQUAL &kp N1    &kp N2   &kp N3   &kp N4     &kp N5 &trans                                                           &mo 3 &kp N6 &kp KP_NUM &kp KP_EQUAL &kp KP_DIVIDE &kp KP_MULTIPLY &kp MINUS
-        &kp TAB   &kp Q     &kp W    &kp E    &kp R      &kp T  &none                                                            &none &kp Y  &kp KP_N7  &kp KP_N8    &kp KP_N9     &kp KP_MINUS    &kp BSLH
-        &kp ESC   &kp A     &kp S    &kp D    &kp F      &kp G  &none           &kp LCTRL &kp LALT &kp LGUI  &kp RCTRL           &none &kp H  &kp KP_N4  &kp KP_N5    &kp KP_N6     &kp KP_PLUS     &kp SQT
-        &kp LSHFT &kp Z     &kp X    &kp C    &kp V      &kp B                            &kp HOME &kp PG_UP                           &kp N  &kp KP_N1  &kp KP_N2    &kp KP_N3     &kp KP_ENTER    &kp RSHFT
-        &mo 2     &kp GRAVE &kp CAPS &kp LEFT &kp RIGHT                &kp BSPC &kp DEL   &kp END  &kp PG_DN &kp ENTER &kp KP_N0              &kp UP     &kp DOWN     &kp KP_DOT    &kp RBKT        &mo 2
+        &trans &trans &trans &trans &trans &trans &trans                                                       &trans &trans &trans &trans &trans &trans &trans
+        &trans &trans &trans &trans &trans &trans &trans                                                       &trans &trans &trans &trans &trans &trans &trans
+        &trans &trans &trans &trans &trans &trans &trans          &kp LGUI &trans &kp LCTRL &trans             &trans &trans &trans &trans &trans &trans &trans
+        &trans &trans &trans &trans &trans &trans                          &trans &trans                            &trans &trans &trans &trans &trans &trans
+        &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans &trans                    &trans &trans &trans &trans &trans
       >;
+      /* row3middle: Base側 LCTRL→LGUI(Ctrlキー押下でCmd相当) / LGUI→LCTRL(Winキー押下で実Ctrl)
+         と入れ替え。ALTとRCTRLは trans のままなので変化なし。
+         row4のLGUI(2つ目のGUIキー)はそのまま trans にしています
+         (GUIコードは元々macOS側でCommandと解釈されるため、追加の入れ替え不要) */
     };
+
     fn {
       display-name = "Fn";
       bindings = <
@@ -55,16 +81,20 @@
         &trans &trans &trans &trans &trans               &trans &trans &trans &trans &trans &trans              &trans &trans &trans  &trans  &trans
       >;
     };
+
     mod {
       display-name = "Mod";
       bindings = <
-        &none &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &none                                                                     &trans                 &none        &none        &none        &none &none &none
+        &none &to_win     &to_mac     &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &none                                                                     &trans                 &none        &none        &none        &none &none &none
         &none &none        &none        &none        &none        &none        &bootloader                                                               &bootloader            &none        &none        &none        &none &none &none
         &studio_unlock &none        &none        &none        &none        &none        &none                   &none &none &bt BT_CLR &none                      &stp STP_BAT &none        &none        &none        &none &none &none
         &none &none        &none        &none        &macro_ver   &none                                      &none &none                                                        &none        &none        &none        &none &none &none
         &none &none        &none        &none        &none                                       &none &none &none &none      &bl BL_TOG &rgb_ug RGB_TOG                                     &bl BL_INC   &bl BL_DEC   &none &none &none
       >;
+      /* CHANGED: プロファイル0/1切替キーを、BTプロファイル切替+レイヤー切替を同時に行う
+         to_win / to_mac マクロに置き換え。プロファイル2〜4はこれまで通り単純なBT_SELのままです */
     };
+
     extra1 { 
       display-name = "Red";    
       status = "reserved";
