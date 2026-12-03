@@ -55,11 +55,11 @@
     default_layer {
       display-name = "Mac";
       bindings = <
-        &kp EQUAL &kp N1    &kp N2   &kp N3   &kp N4     &kp N5 &tog 1                                                           &mo 3 &kp N6 &kp N7   &kp N8    &kp N9    &kp N0   &kp MINUS
-        &kp TAB   &kp Q     &kp W    &kp E    &kp R      &kp T  &none                                                            &none &kp Y  &kp U    &kp I     &kp O     &kp P    &kp BSLH
-        &kp ESC   &kp A     &kp S    &kp D    &kp F      &kp G  &none      &kp LCTRL      &kp LALT  &kp LGUI &kp LGUI            &none &kp H  &kp J    &kp K     &kp L     &kp SEMI &kp SQT
-        &kp LSHFT &kp Z     &kp X    &kp C    &kp V      &kp B                            &kp LCTRL &kp LCTRL                          &kp N  &kp M    &kp COMMA &kp DOT   &kp FSLH &kp RSHFT
-        &mo 2     &kp GRAVE &kp CAPS &kp LEFT &kp RIGHT           &kp BSPC &kp LC(SPACE)  &kp LGUI  &kp LGUI &kp ENTER &kp SPACE              &kp DOWN &kp UP    &kp LBKT  &kp RBKT &mo 2
+        &kp EQUAL &kp N1    &kp N2   &kp N3   &kp N4    &kp N5 &tog 1                                                           &mo 3 &kp N6 &kp N7   &kp N8    &kp N9    &kp N0   &kp MINUS
+        &kp TAB   &kp Q     &kp W    &kp E    &kp R     &kp T  &none                                                            &none &kp Y  &kp U    &kp I     &kp O     &kp P    &kp BSLH
+        &kp ESC   &kp A     &kp S    &kp D    &kp F     &kp G  &none      &kp LCTRL      &kp LALT  &kp LGUI &kp LGUI            &none &kp H  &kp J    &kp K     &kp L     &kp SEMI &kp SQT
+        &kp LSHFT &kp Z     &kp X    &kp C    &kp V     &kp B                            &kp LCTRL &kp LCTRL                          &kp N  &kp M    &kp COMMA &kp DOT   &kp FSLH &kp RSHFT
+        &mo 2     &kp GRAVE &kp CAPS &kp LEFT &kp RIGHT          &kp BSPC &kp LC(SPACE)  &kp LGUI  &kp LGUI &kp ENTER &kp SPACE              &kp DOWN &kp UP    &kp LBKT  &kp RBKT &mo 2
       >;
       /* row3middle: Ctrl位置=LCTRL(実Ctrl) / Win位置=LGUI(Command相当)
          row5middle: 左親指下段=Backspace, Ctrl+Space(かな入力切替), GUI(Command)
@@ -71,10 +71,10 @@
       display-name = "Windows";
       bindings = <
         &kp EQUAL &kp N1    &kp N2   &kp N3   &kp N4     &kp N5 &tog 0                                                                    &mo 3           &kp N6 &kp N7   &kp N8    &kp N9   &kp N0   &kp MINUS
-        &kp TAB   &alt_q    &kp W    &kp E    &kp R      &kp T  &none                                                                     &none           &kp Y  &kp U    &kp I     &kp O    &kp P    &kp BSLH
+        &kp TAB   &alt_q    &kp W    &kp E    &kp R      &kp T  &kp ENTER                                                                 &none           &kp Y  &kp U    &kp I     &kp O    &kp P    &kp BSLH
         &kp ESC   &kp A     &kp S    &kp D    &kp F      &kp G  &kp LA(F4)          &kp LALT      &kp LALT  &kp LGUI  &kp RALT            &kp SCROLLLOCK  &kp H  &kp J    &kp K     &kp L    &kp SEMI &kp SQT
-        &kp LSHFT &kp Z     &kp X    &kp C    &kp V      &kp B                                    &kp LCTRL &kp LGUI                                      &kp N  &kp M    &kp COMMA &kp DOT  &kp FSLH &kp RSHFT
-        &mo 2     &kp GRAVE &kp CAPS &kp LEFT &kp RIGHT                    &kp BSPC &kp LG(SPACE) &kp LGUI  &kp LCTRL &kp ENTER &kp SPACE                        &kp DOWN &kp UP    &kp LBKT &kp RBKT &mo 2
+        &kp LSHFT &kp Z     &kp X    &kp C    &kp V      &kp B                                    &kp LGUI  &kp LGUI                                      &kp N  &kp M    &kp COMMA &kp DOT  &kp FSLH &kp RSHFT
+        &mo 2     &kp GRAVE &kp CAPS &kp LEFT &kp RIGHT                    &kp BSPC &kp LG(SPACE) &kp LCTRL &kp LCTRL &kp ENTER &kp SPACE                        &kp DOWN &kp UP    &kp LBKT &kp RBKT &mo 2
       >;
       /* row3middle: Ctrl位置=LALT,LALT(意図的な重複) / Win位置=LGUI(そのまま)
          row5middle: 左親指下段=Backspace, GUI+Space(IME切替), GUI(Winキー)
@@ -101,7 +101,7 @@
         &none &none    &none   &none        &macro_ver   &none                          &none &none                                                     &none &none      &none      &none &none &none
         &none &none    &none   &none        &none                                 &none &none &none &none      &bl BL_TOG &rgb_ug RGB_TOG                     &bl BL_INC &bl BL_DEC &none &none &none
       >;
-      /* to_mac/to_win マクロは layer0=Windows, layer1=Mac を参照するよう更新済み */
+      /* to_mac/to_win マクロは layer0=Mac, layer1=Win を参照するよう更新済み */
     };
 
     extra1 { 
