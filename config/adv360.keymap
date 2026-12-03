@@ -1,5 +1,6 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/modifiers.h>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/rgb.h>
 #include <dt-bindings/zmk/stp.h>
@@ -34,6 +35,17 @@
           #binding-cells = <0>;
           bindings = <&bt BT_SEL 1>, <&to 1>;
       };
+
+      /* Windowsレイヤー専用: Altを押しながらQでDELETE (Alt+Tabスイッチャー中の「選択ウィンドウを閉じる」操作用)
+         Altキー自体の送信は変えず、Qの出力だけをAlt押下時に切り替える */
+      alt_q: alt_q {
+          compatible = "zmk,behavior-mod-morph";
+          label = "ALT_Q_DEL";
+          #binding-cells = <0>;
+          bindings = <&kp Q>, <&kp DELETE>;
+          mods = <(MOD_LALT|MOD_RALT)>;
+          keep-mods = <(MOD_LALT|MOD_RALT)>;
+      };
     };
 
   keymap {
@@ -59,7 +71,7 @@
       display-name = "Windows";
       bindings = <
         &kp EQUAL &kp N1    &kp N2   &kp N3   &kp N4     &kp N5 &tog 0                                                           &mo 3 &kp N6 &kp N7 &kp N8    &kp N9   &kp N0   &kp MINUS
-        &kp TAB   &kp Q     &kp W    &kp E    &kp R      &kp T  &none                                                            &none &kp Y  &kp U  &kp I     &kp O    &kp P    &kp BSLH
+        &kp TAB   &alt_q    &kp W    &kp E    &kp R      &kp T  &none                                                            &none &kp Y  &kp U  &kp I     &kp O    &kp P    &kp BSLH
         &kp ESC   &kp A     &kp S    &kp D    &kp F      &kp G  &kp LA(F4)      &kp LALT  &kp LALT &kp LGUI &kp RALT              &none &kp H  &kp J  &kp K     &kp L    &kp SEMI &kp SQT
         &kp LSHFT &kp Z     &kp X    &kp C    &kp V      &kp B                            &kp LCTRL &kp LGUI                           &kp N  &kp M  &kp COMMA &kp DOT  &kp FSLH &kp RSHFT
         &mo 2     &kp GRAVE &kp CAPS &kp LEFT &kp RIGHT                &kp BSPC &kp LG(SPACE) &kp LGUI &kp LCTRL &kp ENTER &kp SPACE     &kp DOWN &kp UP  &kp LBKT &kp RBKT &mo 2
