@@ -16,9 +16,13 @@
   `firmware-clique`運用を続けるため、これを一度書き込んで永続化設定をクリアしてから、`firmware-clique`を書き込み直す運用とする。
 - CLAUDE.mdの編集許可範囲に`.github/workflows/`を追加。
 
+- `build-settings-reset`ジョブの初回ビルドが失敗（`CMake Error: Invalid BOARD`）。原因は`-DZMK_CONFIG="${GITHUB_WORKSPACE}/config"`の指定漏れ。
+  `adv360_left`/`adv360_right`は`config/boards/arm/adv360/`で定義された独自ボードのため、`ZMK_CONFIG`を渡さないと見つからない。
+  `West Build (left/right)`に`-DZMK_CONFIG="${GITHUB_WORKSPACE}/config"`を追加して修正。
+
 ## 保留・未確認
 - `extra1`〜`extra4`（status="reserved"）は無効化されたレイヤー枠。有効化すればレイヤー4〜7として使えるが、LED色はReFil/zmkファームウェア側の`LAYER_COLORS`配列で固定されており、このリポジトリの設定だけでは任意の色に変更できない。
-- `build-settings-reset`ジョブは未検証（実際にビルドが通るか、Settings Resetで症状が解消するかはこれから確認）。
+- `build-settings-reset`ジョブの修正後の再ビルドは未検証（これから確認）。Settings Reset自体で症状が解消するかも未確認。
 
 ## 進行中
 - 会社用・自宅用でファームウェアを分ける方針。`main`は自宅用（Mac/Windows両対応）を維持し、`work-only`ブランチで会社用（Windows専用）を構築中。
