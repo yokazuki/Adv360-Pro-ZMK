@@ -20,9 +20,13 @@
   `adv360_left`/`adv360_right`は`config/boards/arm/adv360/`で定義された独自ボードのため、`ZMK_CONFIG`を渡さないと見つからない。
   `West Build (left/right)`に`-DZMK_CONFIG="${GITHUB_WORKSPACE}/config"`を追加して修正。
 
+- 2回目のビルド失敗（`devicetree error: /keymap/mod: undefined node label 'macro_ver'`）。原因は「Get version data」手順の漏れ。
+  `macro_ver`は`bin/get_version.sh`が生成する`config/version.dtsi`（`#include`される）で定義されるが、`build-settings-reset`ジョブに
+  この手順が無かったため未生成だった。他ジョブと同じ「Get version data」手順を追加して修正。
+
 ## 保留・未確認
 - `extra1`〜`extra4`（status="reserved"）は無効化されたレイヤー枠。有効化すればレイヤー4〜7として使えるが、LED色はReFil/zmkファームウェア側の`LAYER_COLORS`配列で固定されており、このリポジトリの設定だけでは任意の色に変更できない。
-- `build-settings-reset`ジョブの修正後の再ビルドは未検証（これから確認）。Settings Reset自体で症状が解消するかも未確認。
+- `build-settings-reset`ジョブの再修正後のビルドは未検証（これから確認）。Settings Reset自体で症状が解消するかも未確認。
 
 ## 進行中
 - 会社用・自宅用でファームウェアを分ける方針。`main`は自宅用（Mac/Windows両対応）を維持し、`work-only`ブランチで会社用（Windows専用）を構築中。
