@@ -151,9 +151,9 @@ jobs:
       - name: West Zephyr export
         run: west zephyr-export
       - name: West Build (left)
-        run: west build -s zmk/app -d build/left -b adv360_left -- -DZMK_CONFIG="${GITHUB_WORKSPACE}/config" -DSHIELD=settings_reset -DCONFIG_ZMK_SPLIT_BLE=y
+        run: west build -s zmk/app -d build/left -b adv360_left -- -DZMK_CONFIG="${GITHUB_WORKSPACE}/config" -DSHIELD=settings_reset -DCONFIG_ZMK_RGB_UNDERGLOW=n
       - name: West Build (right)
-        run: west build -s zmk/app -d build/right -b adv360_right -- -DZMK_CONFIG="${GITHUB_WORKSPACE}/config" -DSHIELD=settings_reset -DCONFIG_ZMK_SPLIT_BLE=y
+        run: west build -s zmk/app -d build/right -b adv360_right -- -DZMK_CONFIG="${GITHUB_WORKSPACE}/config" -DSHIELD=settings_reset -DCONFIG_ZMK_RGB_UNDERGLOW=n
       - name: Rename zmk.uf2
         run: cp build/left/zephyr/zmk.uf2 settings_reset-left.uf2 && cp build/right/zephyr/zmk.uf2 settings_reset-right.uf2
       - name: Archive (Adv360)

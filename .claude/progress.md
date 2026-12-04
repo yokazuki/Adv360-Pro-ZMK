@@ -24,9 +24,17 @@
   `macro_ver`は`bin/get_version.sh`が生成する`config/version.dtsi`（`#include`される）で定義されるが、`build-settings-reset`ジョブに
   この手順が無かったため未生成だった。他ジョブと同じ「Get version data」手順を追加して修正。
 
+- 3〜4回目のビルド失敗（`rgb_underglow.c:267: error: 'last_ble_state' undeclared`）。`settings_reset`シールドは意図的に`CONFIG_ZMK_BLE=n`
+  にする設計（splitが再ペアリングしないようにするため、`settings_reset.conf`に明記あり）。しかしReFil/zmkフォークの`rgb_underglow.c`には、
+  BLE無効時でもcentral側のLED点滅処理が無条件に`last_ble_state`（`CONFIG_ZMK_SPLIT_BLE`時のみ宣言）を参照してしまうバグがあり、
+  BLEを無効化するとビルドできない（アップストリーム側のバグ、`zmk/`は外部モジュールのため`config/`からは直接修正不可）。
+  `-DCONFIG_ZMK_SPLIT_BLE=y`で強制しようとしたが、これはKconfigの`choice`シンボルで`ZMK_BLE`に依存するため上書き不可（警告が出て無視される）。
+  対処として`-DCONFIG_ZMK_RGB_UNDERGLOW=n`を追加し、バグのあるファイルごとコンパイル対象から外した（Settings Reset用の使い捨て
+  ファームウェアなのでLED機能は不要）。
+
 ## 保留・未確認
 - `extra1`〜`extra4`（status="reserved"）は無効化されたレイヤー枠。有効化すればレイヤー4〜7として使えるが、LED色はReFil/zmkファームウェア側の`LAYER_COLORS`配列で固定されており、このリポジトリの設定だけでは任意の色に変更できない。
-- `build-settings-reset`ジョブの再修正後のビルドは未検証（これから確認）。Settings Reset自体で症状が解消するかも未確認。
+- `build-settings-reset`ジョブの`CONFIG_ZMK_RGB_UNDERGLOW=n`修正後のビルドは未検証（これから確認）。Settings Reset自体で症状が解消するかも未確認。
 
 ## 進行中
 - 会社用・自宅用でファームウェアを分ける方針。`main`は自宅用（Mac/Windows両対応）を維持し、`work-only`ブランチで会社用（Windows専用）を構築中。
